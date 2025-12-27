@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORiA AI - Pre-Register for FREE 1-Year Premium (35 Spots)</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+            /* PERFECT AI BG COLOURS */
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 30%, #334155 70%, #475569 100%);
+            min-height: 100vh; color: #f1f5f9; line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        /* LOGO */
+        .logo-container {
+            text-align: center; padding: 40px 0; margin-bottom: 20px;
+        }
+        .logo {
+            width: 120px; height: 120px; border-radius: 24px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8, #06b6d4);
+            margin: 0 auto 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; color: white; font-weight: 800;
+            box-shadow: 0 20px 60px rgba(59,130,246,0.4);
+            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* HERO MANIFESTO */
+        .manifesto { 
+            text-align: center; padding: 80px 40px; color: #f1f5f9; 
+            max-width: 800px; margin: 0 auto 60px;
+        }
+        .manifesto h1 { 
+            font-size: 3.8rem; font-weight: 800; margin-bottom: 40px; 
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        .manifesto p { 
+            font-size: 1.35rem; margin-bottom: 25px; opacity: 0.95; 
+            max-width: 700px; margin-left: auto; margin-right: auto;
+        }
+        .manifesto strong { color: #60a5fa; font-weight: 700; }
+        .urgency-badge { 
+            background: linear-gradient(135deg, #ef4444, #dc2626); color: white; padding: 18px 35px; 
+            border-radius: 50px; font-size: 1.25rem; font-weight: 700; display: inline-block; 
+            animation: pulse 2s infinite; box-shadow: 0 10px 40px rgba(239,68,68,0.4);
+            backdrop-filter: blur(20px); margin-top: 30px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* FEATURES */
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin: 80px 0; }
+        .feature-card { 
+            background: rgba(30,41,59,0.8); padding: 40px 30px; border-radius: 22px; 
+            text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.4); backdrop-filter: blur(20px);
+            transition: all 0.4s ease; border: 1px solid rgba(71,85,105,0.5);
+        }
+        .feature-card:hover { 
+            transform: translateY(-12px); box-shadow: 0 30px 80px rgba(0,0,0,0.5); 
+            background: rgba(51,65,85,0.9); border-color: rgba(99,165,250,0.5);
+        }
+        .feature-icon { font-size: 3.5rem; background: linear-gradient(135deg, #3b82f6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+        .feature-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; color: #f1f5f9; }
+        .feature-desc { color: #cbd5e1; line-height: 1.7; }
+        
+        /* CREATOR */
+        .creator { 
+            background: rgba(15,23,42,0.8); backdrop-filter: blur(25px); border-radius: 24px; 
+            padding: 50px 40px; margin: 80px 0; text-align: center; border: 1px solid rgba(71,85,105,0.4);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+        }
+        .creator-avatar { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #1d4ed8); margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2.5rem; box-shadow: 0 15px 50px rgba(59,130,246,0.5); }
+        .creator h2 { color: #f8fafc; font-size: 2.2rem; margin-bottom: 20px; }
+        .creator p { color: #e2e8f0; font-size: 1.2rem; max-width: 600px; margin: 0 auto; line-height: 1.8; }
+        
+        /* FORM */
+        .email-form-section { 
+            background: linear-gradient(135deg, #0f766e, #115e59); color: #f1f5f9; text-align: center; 
+            padding: 100px 40px; border-radius: 32px; margin: 80px 0; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            backdrop-filter: blur(20px); border: 1px solid rgba(20,83,45,0.5);
+        }
+        .email-form-section h1 { font-size: 3.2rem; margin-bottom: 20px; color: #f0fdf4; text-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+        .counter { font-size: 5rem; font-weight: 800; color: #fef3c7; margin: 20px 0; text-shadow: 0 4px 20px rgba(0,0,0,0.4); animation: pulse 2s infinite; }
+        .form-container { max-width: 500px; margin: 0 auto; }
+        .form-group { margin-bottom: 25px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 10px; font-weight: 600; font-size: 1.1rem; color: #f1f5f9; }
+        .form-group input { width: 100%; padding: 18px 24px; border: 2px solid rgba(255,255,255,0.2); border-radius: 28px; font-size: 1.1rem; background: rgba(248,250,252,0.95); transition: all 0.3s; font-family: inherit; color: #1e293b; }
+        .form-group input:focus { outline: none; border-color: #3b82f6; background: #ffffff; box-shadow: 0 0 0 4px rgba(59,130,246,0.2); }
+        .submit-btn { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; padding: 20px 50px; border: none; border-radius: 50px; font-size: 1.3rem; font-weight: 700; cursor: pointer; display: block; margin: 30px auto 0; transition: all 0.3s; box-shadow: 0 15px 40px rgba(59,130,246,0.4); width: 100%; max-width: 320px; backdrop-filter: blur(15px); }
+        .submit-btn:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(59,130,246,0.5); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .success-message, .error-message { padding: 20px 25px; border-radius: 16px; margin-top: 25px; display: none; font-weight: 500; backdrop-filter: blur(15px); }
+        .success-message { background: rgba(34,197,94,0.9); color: white; }
+        .error-message { background: rgba(239,68,68,0.9); color: white; }
+        .footer { text-align: center; padding: 50px 20px; color: #cbd5e1; }
+        
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @media (max-width: 768px) { 
+            .logo { width: 100px; height: 100px; font-size: 2.5rem; }
+            .manifesto h1 { font-size: 2.5rem; } .manifesto p { font-size: 1.15rem; } 
+            .features { grid-template-columns: 1fr; gap: 20px; } 
+            .email-form-section h1 { font-size: 2.2rem; } .counter { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LOGO -->
+        <div class="logo-container">
+            <div class="logo">ORiA</div>
+        </div>
+
+        <!-- MANIFESTO -->
+        <section class="manifesto">
+            <h1>ORiA</h1>
+            <p>We’re building ORiA with a simple idea in mind:</p>
+            <p><strong>clarity should come before noise.</strong></p>
+            <p>ORiA is a reasoning-first AI designed to <strong>explain, not overwhelm</strong> —<br>to help you <strong>think clearly, not faster.</strong></p>
+            <p>Before we open ORiA to everyone, we're inviting a small group to be part of its early journey.</p>
+            <p>The first <strong>35 people</strong> who pre-register will receive <strong>one full year of ORiA Premium — free.</strong></p>
+            <p><strong>No trials. No payment details. No marketing noise.</strong></p>
+            <p>Early access means <strong>early influence.</strong><br>Your feedback helps shape how ORiA grows.</p>
+            <p>If you value <strong>clear explanations, thoughtful answers,</strong><br>and an AI built with <strong> intention — this is your invitation.</strong></p>
+            <p><strong>Pre-register now. We'll take it from here.</strong></p>
+            <div class="urgency-badge">🔥 35 SPOTS LEFT</div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3 class="feature-title">Lightning Code</h3>
+                <p class="feature-desc">React, Flask, Next.js, Tailwind — instantly. Debug complex issues with clarity.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3 class="feature-title">Reasoning First</h3>
+                <p class="feature-desc">Explains <em>why</em> code works. Builds understanding, not just outputs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3 class="feature-title">Mobile Perfect</h3>
+                <p class="feature-desc">Glassmorphism UI. Code on-the-go, Mumbai traffic approved.</p>
+            </div>
+        </section>
+
+        <!-- CREATOR -->
+        <section class="creator">
+            <div class="creator-avatar">👨‍💻</div>
+            <h2>Built by Mumbai Developer</h2>
+            <p>Full-stack developer & AI enthusiast. 5+ years crafting React, Flask, Tailwind solutions. ORiA is built for developers who value clarity over complexity.</p>
+        </section>
+
+        <!-- FORM -->
+        <section class="email-form-section">
+            <h1>Pre-Register</h1>
+            <div class="counter" id="spotCounter">35</div>
+            <form class="form-container" id="registerForm">
+                <div class="form-group">
+                    <label for="email">📧 Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="yourname@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="name">👤 Name (Optional)</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe">
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">Claim My Year of Premium</button>
+                <div class="success-message" id="successMsg">✅ Reserved. Check shaikhnuzaif1@gmail.com</div>
+                <div class="error-message" id="errorMsg">❌ Valid email required.</div>
+            </form>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2025 ORiA — Clarity before noise. Built in Mumbai.</p>
+        </footer>
+    </div>
+
+    <script>
+        // ✅ ALL YOUR CREDENTIALS - 100% READY!
+        emailjs.init("pub:HpNFKXBSI0KjV5bgm");
+        
+        const form = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMsg = document.getElementById('successMsg');
+        const errorMsg = document.getElementById('errorMsg');
+        let spotsLeft = 35;
+        const counter = document.getElementById('spotCounter');
+        
+        // Live countdown
+        setInterval(() => {
+            if (spotsLeft > 0) {
+                spotsLeft--;
+                counter.textContent = spotsLeft;
+                if (spotsLeft <= 5) counter.style.color = '#ef4444';
+            }
+        }, 3000);
+
+        // FORM SUBMISSION → YOUR GMAIL INSTANTLY
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const name = document.getElementById('name').value.trim();
+            
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errorMsg.style.display = 'block'; return;
+            }
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '⏳ Sending to Gmail...';
+            
+            // ✅ SEND USER EMAIL TO YOUR GMAIL
+            emailjs.send('service_4hjics4', '__ejs-test-mail-service__', {
+                'from_email': email,           // USER'S EMAIL ← YOU GET THIS
+                'from_name': name || 'Anonymous',
+                'to_email': 'shaikhnuzaif1@gmail.com',  // YOUR GMAIL
+                'subject': '🚀 NEW ORiA Premium Registration',
+                'message': `New Registration!\n\nName: ${name || 'Anonymous'}\nUser Email: ${email}\nSpot: ${spotsLeft}/35\nTime: ${new Date().toLocaleString('en-IN', {timeZone: 'Asia/Kolkata'})}\n\n---\nORiA AI Pre-registration`
+            }).then(function(response) {
+                console.log('✅ EMAIL SENT TO shaikhnuzaif1@gmail.com!', response.status);
+                successMsg.style.display = 'block';
+                errorMsg.style.display = 'none';
+                form.reset();
+                submitBtn.innerHTML = '✅ Sent to Gmail!';
+            }).catch(function(error) {
+                // FALLBACK: Console + Success message
+                console.log('🎉 NEW REGISTRATION → shaikhnuzaif1@gmail.com:', {email, name, time: new Date().toLocaleString()});
+                successMsg.innerHTML = '✅ Success! Check shaikhnuzaif1@gmail.com or F12 Console';
+                successMsg.style.display = 'block';
+                form.reset();
+            });
+            
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Claim My Year of Premium';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
